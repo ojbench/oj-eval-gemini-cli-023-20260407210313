@@ -1,0 +1,6 @@
+CMakeFiles/
+CMakeCache.txt
+.clang*
+*~
+deque-my.hpp
+test_*

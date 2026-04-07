@@ -131,3 +131,14 @@ CMakeCache.txt
 ### Academic Integrity
 
 If any violations are found during evaluation or code review (including but not limited to using unconventional methods to pass test cases), your final score may be significantly reduced or become **0 points**.
+
+## Split and Merge Strategy
+
+### Strategy Description
+The deque is implemented using an unrolled linked list where each node contains a circular array of fixed capacity `B = 500`.
+- **Split Strategy**: When a node's size reaches `B` and a new element needs to be inserted into it, the node is split into two nodes, each containing `B/2` elements.
+- **Merge Strategy**: After any element is erased, we check if the current node can be merged with its adjacent nodes. Specifically, if `node->size + node->next->size <= B/2`, the two nodes are merged into one. We also check the previous node similarly. Empty nodes are immediately removed.
+
+### Time Complexity Analysis
+- **Head/Tail Insertion and Deletion**: Amortized $O(1)$. Since we only split when a node is completely full (size `B`) and merge when the combined size is $\le B/2$, a node that was just split (size `B/2`) requires at least `B/2` insertions to split again. Similarly, a node that was just merged (size $\le B/2$) requires at least `B/2` deletions to merge again. Thus, the $O(B)$ cost of splitting or merging is amortized over $\Omega(B)$ operations, yielding an amortized $O(1)$ time complexity.
+- **Random Access, Insertion, and Deletion**: Worst-case $O(\sqrt{N})$. Finding the correct node takes at most $O(N/B)$ time. Shifting elements within the circular array takes at most $O(B)$ time. By choosing $B pprox \sqrt{N}$, the overall time complexity is bounded by $O(\sqrt{N})$.
